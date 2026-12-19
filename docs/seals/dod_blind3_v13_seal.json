@@ -1,0 +1,12 @@
+{
+ "what": "third blind test of the own dash-cam clips, thirteenth version, per-second ego speed",
+ "private_seal_sha256": "e3d4c1f81b942c49c3f02673cd4e0ee12bd43e25e71f1b0ddb0ac2c877ed70b5",
+ "files": 286,
+ "inputs": 1304,
+ "sealed_utc": "2026-12-19T17:37:09Z",
+ "git_commit": "a13bece0c5745b2d315e93e582c3352e036a480d",
+ "absent_at_seal": [
+  "/mnt/d/depth_work/tw_own/osd_blind3/*"
+ ],
+ "note": "the full seal (file names with recording dates and times) is kept privately; this digest pins it"
+}
