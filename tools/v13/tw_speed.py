@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thirteenth version (development, 2026-12-03; not registered): ego speed per second of an own dash-cam clip from what
+"""Thirteenth version (registered in docs/DOD_V13_BLIND_PREREG.md): ego speed per second of an own dash-cam clip from what
 tw_measure.py measure read from its pictures. No picture is read here, no answer, no GPU.
 
 moving    the marking geometry's ego step (tools/marking_geometry.py: how far the paint along a lane line moved toward
@@ -37,6 +37,7 @@ sys.path.insert(0, str(REPO / "tools"))
 import marking_geometry as MG  # noqa: E402
 
 SIDES = ("left", "right")
+VERSION = "v13"
 PARAMS = dict(min_pairs=3, hz_tol=16.0, horizon="fixed", trip_A_min=3, smooth=dict(kind="line", h_s=6, gap_s=3),
               stand=dict(key="p90", flow_w=320, thr=0.2, run=3, min_band_px=30))
 
@@ -159,10 +160,17 @@ def standing(motion, st):
 
 
 def one(job):
-    tag, rdir, sid, state, const, odir, P, hz_clip, trip_A, R = job
+    tag, rdir, sid, state, const, odir, P, hz_clip, trip_A, R, pictures = job
     rp = Path(rdir) / f"{tag}_run.json"
-    if not rp.exists():
-        return tag, "no run"
+    if not rp.exists():                      # not measured (no camera state, unknown picture size, too short): no value
+        nsec = int(int(pictures or 0) / 25)
+        out = dict(version=VERSION, params=P, info=dict(tag=tag, state=sid, status=None, moving="no second-pass output",
+                                                        stand_decided=False),
+                   seconds=[dict(second=b, kmh=None, source=None, kmh_raw=None, n_pairs=0) for b in range(nsec)])
+        t = Path(odir) / f"{tag}_ego.tmp"
+        t.write_text(json.dumps(out))
+        t.rename(Path(odir) / f"{tag}_ego.json")
+        return tag, f"no second-pass output | values 0/{nsec}"
     run = json.loads(rp.read_text())
     nsec = int(run["n_frames"] / run["fps"])
     info = dict(tag=tag, state=sid, status=run.get("status"), lines_used=run.get("lines_used"),
@@ -211,7 +219,7 @@ def one(job):
         if hw is not None:
             e.update(half_kmh=round(hw, 2), lo=round(max(0.0, e["kmh"] - hw), 2), hi=round(e["kmh"] + hw, 2))
         secs.append(e)
-    out = dict(version="v13 development", params=P, info=info, seconds=secs)
+    out = dict(version=VERSION, params=P, info=info, seconds=secs)
     t = Path(odir) / f"{tag}_ego.tmp"
     t.write_text(json.dumps(out))
     t.rename(Path(odir) / f"{tag}_ego.json")
@@ -239,7 +247,7 @@ def main():
         for r in csv.DictReader(open(f), delimiter="\t"):
             sid = (S["trips"].get(r["trip_id"]) or {}).get("state")
             jobs.append((r["tag"], a.run, sid, S["states"].get(sid), C["states"].get(sid), a.out, P,
-                         (C.get("horizons") or {}).get(r["tag"]), (C.get("trips") or {}).get(r["trip_id"]), R))
+                         (C.get("horizons") or {}).get(r["tag"]), (C.get("trips") or {}).get(r["trip_id"]), R, r.get("pictures")))
     with Pool(a.workers) as pool:
         for tag, msg in pool.imap_unordered(one, jobs, chunksize=4):
             if not a.quiet:

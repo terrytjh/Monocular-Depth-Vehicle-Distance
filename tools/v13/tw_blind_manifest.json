@@ -1,0 +1,14 @@
+{
+ "note": "sha256 of the private files that docs/DOD_V13_BLIND_PREREG.md section 7 pins (paths under /mnt/d/depth_work/tw_own); checked by tools/v13/tw_blind.py copy and tools/v13/tw_blind_run.sh",
+ "files": {
+  "lists/dod_front_list_20261025.txt": "5f9ea88e3282f979d2dd0f53c8851f943e538913d8751f6213f7090c194377cf",
+  "lists/blind3_files.txt": "9e5e844cb616ca28613a66b5d37102e34806b62a4f778f2beb29d0f977a6b280",
+  "lists/blind3_draw.json": "f30a756346c627978707d9d9e9c6d8a242c63f33e6607e98b3dc6d0a68a67f06",
+  "lists/tags_dev.tsv": "5cb3f135fef56c4b7ff406521aafd2cf626e58154b4c7136ddd01eca57894e6a",
+  "lists/tags_blind1.tsv": "877c4171173fe808214f6959631fb3c83d182ce17f88986a5dad43de24e4b724",
+  "lists/tags_blind2.tsv": "e20835639e19c84578c53d932c0f97b499b0236379b67ca58b6140ad1eef674e",
+  "v13dev_20261202/v13/opened_outputs_pin.json": "c9480c234908d6a72c26e1a7064819d90977365e0f1b433793da40fccbb1ec3d",
+  "osd_templates/v1/digits.npy": "28d118a9576fc1a904c554b147e6271839264c29aea656937d8ab737fc8fb802",
+  "osd_templates/v1/unit.npy": "49cbead93903d5448c7187131a108a713fa440196fbb41b48f27651ef0979278"
+ }
+}

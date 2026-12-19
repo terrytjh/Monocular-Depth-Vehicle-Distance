@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thirteenth version (development, 2026-12-03; not registered): lane-line tracking held to the camera state's horizon.
+"""Thirteenth version (registered in docs/DOD_V13_BLIND_PREREG.md): lane-line tracking held to the camera state's horizon.
 
 tools/marking_geometry.py picks, per window, the pair of line candidates nearest the picture centre, takes the clip's
 median crossing row of those pairs as the clip's horizon, and re-picks the pairs that miss it. When most windows of a

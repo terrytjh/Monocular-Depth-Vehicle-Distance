@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thirteenth version (development, 2026-12-03; not registered): the camera states of the own dash-cam clips and the
+"""Thirteenth version (registered in docs/DOD_V13_BLIND_PREREG.md): the camera states of the own dash-cam clips and the
 marking-geometry constants of each state. Nothing here is fixed in advance for a camera: a state is found from the clips.
 
 A camera state is one picture size together with one horizon row (the mounting): the horizon row fixes where the road is
@@ -33,8 +33,8 @@ constants from the second pass (<tag>_run.json and <tag>_prof.npz):
                the comparison.
 
 Reads only the two passes' outputs (no pictures, no answer).
-usage: tw_states.py states --p1 DIR --list TAGS.tsv [--list ...] --out STATES.json
-       tw_states.py constants --states STATES.json --run DIR --list TAGS.tsv [--list ...] --out CONSTANTS.json
+usage: tw_states.py states --p1 DIR [--p1 ...] --list TAGS.tsv [--list ...] --out STATES.json
+       tw_states.py constants --states STATES.json --run DIR [--run ...] --list TAGS.tsv [--list ...] --out CONSTANTS.json
                               [--horizon trip|state|clip]
 """
 import argparse, csv, json, statistics as st
@@ -45,6 +45,15 @@ MIN_STATE, GAP, MIN_A = 3, 10.0, 3
 FIT, MIN_CYCLES = 1.25, 10
 KEEP, MIN_TRIP, MIN_DAY = 0.30, 3, 2
 SIDES = ("left", "right")
+
+
+def find(dirs, name):
+    """The file in the first of the folders that holds it (the opened clips' outputs and a new batch's live apart)."""
+    for d in ([dirs] if isinstance(dirs, (str, Path)) else dirs):
+        p = Path(d) / name
+        if p.exists():
+            return p
+    return None
 
 
 def read_lists(files):
@@ -58,8 +67,8 @@ def states(a):
     rows = read_lists(a.list)
     trips = defaultdict(lambda: dict(size=None, start=None, ok=[], clips=0))
     for r in rows:
-        p = Path(a.p1) / f"{r['tag']}_p1.json"
-        if not p.exists():
+        p = find(a.p1, f"{r['tag']}_p1.json")
+        if p is None:
             continue
         j = json.loads(p.read_text())
         t = trips[r["trip_id"]]
@@ -139,8 +148,8 @@ def clip_horizons(S, rows, run_dir, rule):
     own, info = {}, {}
     for r in rows:
         sid = (S["trips"].get(r["trip_id"]) or {}).get("state")
-        p = Path(run_dir) / f"{r['tag']}_run.json"
-        if sid is None or not p.exists():
+        p = find(run_dir, f"{r['tag']}_run.json")
+        if sid is None or p is None:
             continue
         j = json.loads(p.read_text())
         h = j.get("horizon") or {}
@@ -185,8 +194,8 @@ def constants(a):
         hz = hz_of[tag]["row"]
         L, duty, A0 = j["cycle_m"], j["duty"], j["A0"]
         zcap = j["dash_params"]["zcap_cycles"] * L
-        pp = Path(a.run) / f"{tag}_prof.npz"
-        vp = np.load(pp)["vp"] if pp.exists() else None
+        pp = find(a.run, f"{tag}_prof.npz")
+        vp = np.load(pp)["vp"] if pp is not None else None
         for sd in SIDES:
             x = (j.get("sides") or {}).get(sd) or {}
             if not (x.get("accepted") and x.get("A")):
@@ -241,12 +250,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     s = sp.add_parser("states")
-    s.add_argument("--p1", required=True)
+    s.add_argument("--p1", action="append", required=True)
     s.add_argument("--list", action="append", required=True)
     s.add_argument("--out", required=True)
     c = sp.add_parser("constants")
     c.add_argument("--states", required=True)
-    c.add_argument("--run", required=True)
+    c.add_argument("--run", action="append", required=True)
     c.add_argument("--list", action="append", required=True)
     c.add_argument("--out", required=True)
     c.add_argument("--horizon", choices=("state", "trip", "clip"), default="trip")

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Thirteenth version (development, 2026-12-03; not registered): everything that is read from the pictures of an own
+"""Thirteenth version (registered in docs/DOD_V13_BLIND_PREREG.md): everything that is read from the pictures of an own
 dash-cam clip for the ego speed from the marking geometry alone.
 
 Input picture: 1920 x 1080 (a 2560 x 1440 file is scaled to it first; any other size is refused), every second picture

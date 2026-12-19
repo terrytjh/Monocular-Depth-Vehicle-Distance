@@ -197,6 +197,14 @@ SETS = {
                     sha=Path("/mnt/d/depth_work/tw_own/lists/blind2_sha256.txt"), days=("2026_10_07", "2026_10_08"),
                     frames=(Path("/mnt/d/depth_work/tw_own/frames_blind2b"),),
                     log=Path("/mnt/d/depth_work/tw_own/logs/osd_reads_blind2b.log")),
+    # third blind test (docs/DOD_V13_BLIND_PREREG.md): every file of 2026-10-04, 10-05 and 10-09 .. 10-15; the thirteenth
+    # version keeps no masked frames, so the frames folder named here does not exist (no mask.json to cross-check)
+    "blind3": dict(raw=Path("/mnt/d/depth_work/tw_own/raw_blind3"), files=Path("/mnt/d/depth_work/tw_own/lists/blind3_files.txt"),
+                   sha=Path("/mnt/d/depth_work/tw_own/lists/blind3_sha256.txt"),
+                   days=("2026_10_04", "2026_10_05", "2026_10_09", "2026_10_10", "2026_10_11", "2026_10_12", "2026_10_13",
+                         "2026_10_14", "2026_10_15"),
+                   frames=(Path("/mnt/d/depth_work/tw_own/frames_blind3"),),
+                   log=Path("/mnt/d/depth_work/tw_own/logs/osd_reads_blind3.log")),
 }
 INPUT_SET = "dev"
 FFMPEG = Path.home() / ".local/bin/ffmpeg"

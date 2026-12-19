@@ -1,0 +1,14 @@
+[
+ {"id": 1, "text": "overlay >= 60 km/h: share of the seconds with a value >= 75 %", "group": "all", "class": "60+", "key": "share", "op": ">=", "value": 0.75, "count": "seconds", "min_seconds": 300},
+ {"id": 2, "text": "overlay >= 60 km/h: mean absolute difference <= 7.0 km/h", "group": "all", "class": "60+", "key": "mae", "op": "<=", "value": 7.0, "count": "with_value", "min_seconds": 200},
+ {"id": 3, "text": "overlay >= 60 km/h: mean difference within -4 .. +4 km/h", "group": "all", "class": "60+", "key": "bias", "op": "between", "value": [-4.0, 4.0], "count": "with_value", "min_seconds": 200},
+ {"id": 4, "text": "overlay >= 60 km/h, clips with a constant of their own trip: mean absolute difference <= 6.5 km/h", "group": "own", "class": "60+", "key": "mae", "op": "<=", "value": 6.5, "count": "with_value", "min_seconds": 200},
+ {"id": 5, "text": "overlay >= 60 km/h, clips with a constant of their own trip: sum of differences / sum of overlay within -4 % .. +4 %", "group": "own", "class": "60+", "key": "bias_rel", "op": "between", "value": [-0.04, 0.04], "count": "with_value", "min_seconds": 200},
+ {"id": 6, "text": "overlay >= 60 km/h: seconds called standing <= 0.5 % of the seconds", "group": "all", "class": "60+", "key": "standing_share", "op": "<=", "value": 0.005, "count": "with_value", "min_seconds": 200},
+ {"id": 7, "text": "every second with a value: the 95 % range holds the overlay speed on >= 88 %", "group": "all", "class": "any", "key": "range_cover", "op": ">=", "value": 0.88, "count": "range_n", "min_seconds": 500},
+ {"id": 8, "text": "overlay 30-60 km/h: share of the seconds with a value >= 35 %", "group": "all", "class": "30-60", "key": "share", "op": ">=", "value": 0.35, "count": "seconds", "min_seconds": 200},
+ {"id": 9, "text": "overlay 30-60 km/h: mean absolute difference <= 11 km/h", "group": "all", "class": "30-60", "key": "mae", "op": "<=", "value": 11.0, "count": "with_value", "min_seconds": 100},
+ {"id": 10, "text": "clips with a standing decision, overlay 0 km/h: share of the seconds called standing >= 40 %", "group": "decided", "class": "standing", "key": "zero_called_share", "op": ">=", "value": 0.4, "count": "zero_seconds", "min_seconds": 200},
+ {"id": 11, "text": "clips with a standing decision, seconds called standing: share with the overlay at 5 km/h or more <= 7 %", "group": "decided", "class": "standing", "key": "calls_r5_share", "op": "<=", "value": 0.07, "count": "calls", "min_seconds": 200},
+ {"id": 12, "text": "overlay >= 30 km/h, clips with the state's constants only: sum of differences / sum of overlay within -15 % .. +3 %", "group": "state", "class": "30+", "key": "bias_rel", "op": "between", "value": [-0.15, 0.03], "count": "with_value", "min_seconds": 100}
+]

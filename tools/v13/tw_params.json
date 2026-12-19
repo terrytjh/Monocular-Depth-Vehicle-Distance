@@ -1,0 +1,18 @@
+{
+ "min_pairs": 3,
+ "hz_tol": 16.0,
+ "horizon": "fixed",
+ "trip_A_min": 3,
+ "smooth": {
+  "kind": "line",
+  "h_s": 6,
+  "gap_s": 3
+ },
+ "stand": {
+  "key": "p90",
+  "flow_w": 320,
+  "thr": 0.2,
+  "run": 3,
+  "min_band_px": 30
+ }
+}
